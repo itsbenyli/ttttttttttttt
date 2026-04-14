@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortune Telling</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="page-glow"></div>
+
+    <main id="app-shell">
+        <section id="left-stage">
+            <div id="stage-frame">
+                <div class="frame-text frame-top">
+                    <span>FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING</span>
+                </div>
+
+                <div class="frame-text frame-right">
+                    <span>FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING</span>
+                </div>
+
+                <div class="frame-text frame-bottom">
+                    <span>FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING</span>
+                </div>
+
+                <div class="frame-text frame-left">
+                    <span>FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING</span>
+                </div>
+
+                <div id="stage-inner">
+                    <div id="vision-warning" class="active">
+                        <div id="vision-warning-inner">
+                            <div class="warning-title">MOVE YOUR HAND CLOSER</div>
+                            <div class="warning-text">
+                                Place your hand closer to the camera so the system can clearly read your gesture.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="top-instructions">
+                        <div id="status-title">FORTUNE TELLING</div>
+                        <div id="status-desc">Initializing...</div>
+                    </div>
+
+                    <div id="divination-table">
+                        <div class="coin-slot">
+                            <div class="coin" id="c1">
+                                <div class="side heads"></div>
+                                <div class="side tails"></div>
+                            </div>
+                        </div>
+                        <div class="coin-slot">
+                            <div class="coin" id="c2">
+                                <div class="side heads"></div>
+                                <div class="side tails"></div>
+                            </div>
+                        </div>
+                        <div class="coin-slot">
+                            <div class="coin" id="c3">
+                                <div class="side heads"></div>
+                                <div class="side tails"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="stage-description">
+                        <p>
+                            A ritual of six throws. Make a fist to gather the coins. Open your hand to cast them.
+                            Let the changing lines reveal the shape of your reading.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside id="right-panel">
+            <div class="panel-section panel-header">
+                <div class="panel-mini-nav">
+                    <span>INFO</span>
+                    <span>GUIDE</span>
+                    <span>READING</span>
+                </div>
+                <h1 class="panel-main-title">HEXAGRAM<br>RECORD</h1>
+                <div class="panel-subtitle">GESTURE-BASED COIN DIVINATION</div>
+            </div>
+
+            <div class="panel-section panel-guide">
+                <div class="panel-label">HOW TO START</div>
+                <p>
+                    Step close to the camera and raise one hand clearly in front of it.
+                    If your hand is too far away, the screen will blur and glow until your hand is close enough.
+                </p>
+                <p>
+                    Once the system is ready, make a fist to pick up the coins. Open your hand to throw.
+                    Repeat until all six lines are cast.
+                </p>
+            </div>
+
+            <div class="panel-section panel-camera-box">
+                <div class="panel-label">CAMERA VIEW</div>
+                <video class="input_video" autoplay playsinline muted></video>
+                <div id="distance-state">WAITING FOR HAND...</div>
+            </div>
+
+            <div class="panel-section panel-progress">
+                <div class="panel-label">THROW PROGRESS</div>
+                <div id="throw-progress">Throws: 0 / 6</div>
+            </div>
+
+            <div class="panel-section panel-history">
+                <div class="panel-label">THROW HISTORY</div>
+                <div id="throw-history"></div>
+            </div>
+
+            <div id="hexagram-result" class="panel-section hidden">
+                <div class="result-block">
+                    <div class="result-label">PRIMARY HEXAGRAM</div>
+                    <div id="primary-hexagram-title" class="hexagram-title"></div>
+                    <div id="primary-trigrams" class="subtext"></div>
+                    <div id="primary-lines" class="hexagram-lines"></div>
+                    <div id="primary-text" class="reading-text"></div>
+                </div>
+
+                <div class="result-block">
+                    <div class="result-label">CHANGING HEXAGRAM</div>
+                    <div id="changed-hexagram-title" class="hexagram-title"></div>
+                    <div id="changed-trigrams" class="subtext"></div>
+                    <div id="changed-lines" class="hexagram-lines"></div>
+                    <div id="changed-text" class="reading-text"></div>
+                </div>
+
+                <div class="result-block">
+                    <div class="result-label">MOVING LINES</div>
+                    <div id="moving-lines-text" class="reading-text"></div>
+                </div>
+
+                <div class="result-block">
+                    <div class="result-label">READING</div>
+                    <div id="final-reading" class="reading-text"></div>
+                </div>
+            </div>
+
+            <div class="panel-section panel-footer">
+                <button id="reset-btn" type="button">START OVER</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
